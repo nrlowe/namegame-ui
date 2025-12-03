@@ -1,0 +1,21 @@
+<section class="section">
+  <div class="container">
+    <h1>API Boolean Test</h1>
+    <p>Click a button to send a boolean to the API and show the JSON response.</p>
+
+    <div class="btn-row">
+      <button (click)="onChoose(true)">Send TRUE</button>
+      <button (click)="onChoose(false)">Send FALSE</button>
+    </div>
+
+    <div class="status">
+      <p *ngIf="isLoading">Loading...</p>
+      <p *ngIf="error" class="error">{{ error }}</p>
+    </div>
+
+    <div *ngIf="lastResult" class="result">
+      <h2>Response</h2>
+      <pre>{{ lastResult | json }}</pre>
+    </div>
+  </div>
+</section>
